@@ -6,7 +6,7 @@
 # reverse-proxy pour chaque site, qui n'expose lui-même aucun port. Les autres
 # stacks (mppstats, socialcircle, musicbingo, live-buzzer, chifoumi, titijimmy,
 # teenager-credit, barathon, itsaplan, tournoi-palet, scores, jeudujour,
-# revente, renfodujour, library) rejoignent le réseau `ravetycoon_default` et
+# piedsdujour, revente, renfodujour, library) rejoignent le réseau `ravetycoon_default` et
 # sont jointes par leur nom de conteneur.
 #
 # IMPORTANT : ce fichier est monté depuis le dépôt (`./deploy/Caddyfile`). Une
@@ -94,6 +94,12 @@ scores.jimmydore.fr {
 # jeudujour — service jeudujour-web sur le port interne 8787.
 jeudujour.jimmydore.fr {
 	reverse_proxy jeudujour-web:8787
+}
+
+# piedsdujour — le Pied du jour (repo jeu-du-jour, dossier pieds/), service
+# piedsdujour-web sur le port interne 8787.
+piedsdujour.jimmydore.fr {
+	reverse_proxy piedsdujour-web:8787
 }
 
 # revente — service revente-web sur le port interne 8787.
