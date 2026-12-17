@@ -16,6 +16,12 @@ services:
       - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
       - caddy-data:/data
       - caddy-config:/config
+    # default = ravetycoon_default (sites pas encore migrés) ; edge = réseau
+    # externe partagé où les projets migrés exposent leur conteneur web
+    # (vps-infra/docs/edge-migration-plan.md). Créé une fois : docker network create edge.
+    networks:
+      - default
+      - edge
     depends_on:
       - web
 
@@ -34,6 +40,10 @@ services:
     restart: unless-stopped
     volumes:
       - leaderboard-data:/data
+
+networks:
+  edge:
+    external: true
 
 volumes:
   leaderboard-data:
