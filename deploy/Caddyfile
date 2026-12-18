@@ -1,3 +1,9 @@
+# PLUS UTILISÉ depuis le 2026-12-18 : le Caddy public est la stack edge de
+# vps-infra (/root/edge), et chaque projet porte sa route dans deploy/site.caddy.
+# Ce fichier n'est gardé que comme retour arrière : il est monté par l'ancien
+# conteneur ravetycoon-caddy-1, arrêté mais conservé (vps-infra,
+# docs/edge-migration-plan.md, phase 4). Ne plus y ajouter de route.
+
 {
 	email {$ACME_EMAIL:jimmy@vianova.io}
 }

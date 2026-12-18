@@ -1,0 +1,7 @@
+# Route publique de RaveTycoon. Installée par le déploiement (vps-infra
+# edge/deploy-project → edge-route) dans la stack edge, sous le nom
+# ravetycoon.caddy, après `caddy validate`, puis Caddy est rechargé.
+# Domaines autorisés : DOMAINS de /etc/deploy-projects/ravetycoon.conf.
+{$SITE_ADDRESS:ravetycoon.jimmydore.fr} {
+	reverse_proxy ravetycoon-web:80
+}

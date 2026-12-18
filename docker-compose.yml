@@ -1,35 +1,17 @@
 services:
-  caddy:
-    image: caddy:2-alpine
-    restart: unless-stopped
-    # CVE-2026-98432: the demonstrated remote root needs an MPTCP listener, and Go/Caddy
-    # listen with MPTCP by default. Per network namespace, so the host setting wouldn't cover it.
-    sysctls:
-      net.mptcp.enabled: "0"
-    ports:
-      - "80:80"
-      - "443:443"
-    environment:
-      SITE_ADDRESS: ${SITE_ADDRESS:-ravetycoon.jimmydore.fr}
-      ACME_EMAIL: ${ACME_EMAIL:-jimmy@vianova.io}
-    volumes:
-      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
-      - caddy-data:/data
-      - caddy-config:/config
-    # default = ravetycoon_default (sites pas encore migrés) ; edge = réseau
-    # externe partagé où les projets migrés exposent leur conteneur web
-    # (vps-infra/docs/edge-migration-plan.md). Créé une fois : docker network create edge.
-    networks:
-      - default
-      - edge
-    depends_on:
-      - web
-
   web:
     build:
       context: .
       dockerfile: deploy/Dockerfile.web
     restart: unless-stopped
+    # default = ravetycoon_default, privé : le nginx de web y joint `api`.
+    # edge = réseau externe partagé où le Caddy public (stack edge, vps-infra)
+    # joint ce conteneur sous l'alias ravetycoon-web (deploy/site.caddy).
+    networks:
+      default: {}
+      edge:
+        aliases:
+          - ravetycoon-web
     depends_on:
       - api
 
@@ -47,5 +29,3 @@ networks:
 
 volumes:
   leaderboard-data:
-  caddy-data:
-  caddy-config:
